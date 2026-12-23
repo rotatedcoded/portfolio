@@ -1,0 +1,261 @@
+---
+interface Props {
+  id: 'chess-studio' | 'aether-study' | 'ecosortvision' | 'chesspersona';
+  compact?: boolean;
+}
+
+const { id, compact = false } = Astro.props;
+---
+
+<div class="w-full bg-[#FFFFFF] border border-[#111111] overflow-hidden">
+  <div class="flex items-center justify-between gap-3 px-3 py-1.5 bg-[#EAE8E1] border-b border-[#111111]">
+    <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#111111] truncate">
+      {id === 'chess-studio' && 'SYS.01 // CHESS STUDIO ARCHITECTURE'}
+      {id === 'aether-study' && 'SYS.02 // AETHER STUDY RUNTIME'}
+      {id === 'ecosortvision' && 'SYS.03 // ECOSORTVISION PIPELINE'}
+      {id === 'chesspersona' && 'SYS.04 // CHESSPERSONA ML FLOW'}
+    </span>
+    <span class="hidden sm:inline font-mono text-[11px] text-[#4A4944] whitespace-nowrap shrink-0">SCHEMATIC SVG</span>
+  </div>
+
+  <div class={compact ? 'p-2 sm:p-3' : 'p-3 sm:p-5'}>
+    {id === 'chess-studio' && (
+      <svg
+        viewBox="0 0 820 270"
+        class="w-full h-auto block"
+        role="img"
+        aria-label="Chess Studio architecture diagram showing React 19 client connected through Cloudflare Tunnel to FastAPI and WebSocket guard, branching to Stockfish 19 MultiPV Boltzmann engine, ONNX chessimg2pos OCR scanner, and SQLite database."
+      >
+        <defs>
+          <marker id="arr-cs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111" />
+          </marker>
+        </defs>
+
+        <!-- Client -->
+        <rect x="14" y="68" width="166" height="128" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="14" y="68" width="166" height="24" fill="#111111" />
+        <text x="24" y="84" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">01 CLIENT SPA</text>
+        <text x="24" y="114" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">React 19 + Vite</text>
+        <text x="24" y="135" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">TS · Tailwind CSS</text>
+        <text x="24" y="153" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">chess.js · Var tree</text>
+        <text x="24" y="171" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">Arrows · Mobile UI</text>
+
+        <!-- Connector 1 -->
+        <line x1="180" y1="132" x2="232" y2="132" stroke="#111111" stroke-width="1.5" marker-start="url(#arr-cs)" marker-end="url(#arr-cs)" />
+        <text x="207" y="121" text-anchor="middle" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="8.5">TUNNEL</text>
+        <text x="207" y="147" text-anchor="middle" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="8.5">TLS/WS</text>
+
+        <!-- Backend Gateway -->
+        <rect x="234" y="42" width="212" height="180" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="234" y="42" width="212" height="24" fill="#B82912" />
+        <text x="244" y="58" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">02 FASTAPI GATEWAY</text>
+        <text x="244" y="88" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Uvicorn + Security Layer</text>
+        <text x="244" y="110" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">· scrypt auth + rate limit</text>
+        <text x="244" y="128" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">· WS Origin + upload guard</text>
+        <text x="244" y="146" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">· Path traversal protection</text>
+        <line x1="244" y1="162" x2="436" y2="162" stroke="#C7C4BA" stroke-width="1" />
+        <text x="244" y="182" fill="#111111" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">REAL-TIME PvP HUB</text>
+        <text x="244" y="200" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">Auth clocks · Premove queue</text>
+
+        <!-- Branch connectors -->
+        <path d="M 446 92 L 486 92 L 486 48 L 516 48" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-cs)" />
+        <line x1="446" y1="132" x2="516" y2="132" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-cs)" />
+        <path d="M 446 172 L 486 172 L 486 216 L 516 216" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-cs)" />
+
+        <!-- Node A: Stockfish -->
+        <rect x="518" y="14" width="286" height="68" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="518" y="14" width="8" height="68" fill="#B82912" />
+        <text x="538" y="37" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600">Stockfish 19 Engine</text>
+        <text x="538" y="55" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">MultiPV Boltzmann · 7 ELO tiers</text>
+        <text x="538" y="71" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">Human-like think-time model</text>
+
+        <!-- Node B: Book OCR -->
+        <rect x="518" y="98" width="286" height="68" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="518" y="98" width="8" height="68" fill="#111111" />
+        <text x="538" y="121" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600">PDF / EPUB Book Scanner</text>
+        <text x="538" y="139" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">PyMuPDF · Tesseract · ONNX</text>
+        <text x="538" y="155" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">chessimg2pos → Playable FEN</text>
+
+        <!-- Node C: SQLite -->
+        <rect x="518" y="182" width="286" height="68" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="518" y="182" width="8" height="68" fill="#111111" />
+        <text x="538" y="205" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600">SQLite Knowledge Store</text>
+        <text x="538" y="223" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">15,000+ Lichess puzzles (SM-2)</text>
+        <text x="538" y="239" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">3,865 ECO · 19 shared books</text>
+      </svg>
+    )}
+
+    {id === 'aether-study' && (
+      <svg
+        viewBox="0 0 820 250"
+        class="w-full h-auto block"
+        role="img"
+        aria-label="Aether Study architecture diagram showing Tauri 2 Rust shell hosting React 19 UI and local FastAPI backend on port 8001 connected to AI mentor providers, SymPy Python sandbox, and SQLite WAL storage with FSRS."
+      >
+        <defs>
+          <marker id="arr-ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111" />
+          </marker>
+        </defs>
+
+        <!-- Shell -->
+        <rect x="14" y="48" width="194" height="150" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="14" y="48" width="194" height="24" fill="#111111" />
+        <text x="24" y="64" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">TAURI 2 DESKTOP SHELL</text>
+        <text x="24" y="96" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">React 19 + Vite 8</text>
+        <text x="24" y="118" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">· KaTeX equations</text>
+        <text x="24" y="136" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">· mathjs plots &amp; Mermaid</text>
+        <text x="24" y="154" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">· Concept Graph &amp; Focus</text>
+        <text x="24" y="176" fill="#B82912" font-family="IBM Plex Mono, monospace" font-size="10">spawns local backend →</text>
+
+        <line x1="208" y1="123" x2="262" y2="123" stroke="#111111" stroke-width="1.5" marker-start="url(#arr-ae)" marker-end="url(#arr-ae)" />
+        <text x="235" y="111" text-anchor="middle" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="9.5">LOCAL</text>
+        <text x="235" y="139" text-anchor="middle" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="9.5">:8001</text>
+
+        <!-- FastAPI -->
+        <rect x="264" y="48" width="194" height="150" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="264" y="48" width="194" height="24" fill="#B82912" />
+        <text x="274" y="64" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">FASTAPI ORCHESTRATOR</text>
+        <text x="274" y="96" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Course &amp; Ingest Engine</text>
+        <text x="274" y="118" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">PDF · PPTX · DOCX · XLSX</text>
+        <text x="274" y="136" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">YouTube transcripts</text>
+        <text x="274" y="158" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">PyMuPDF · Edge-TTS</text>
+        <text x="274" y="176" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">Remotion showcase</text>
+
+        <path d="M 458 88 L 494 88 L 494 46 L 520 46" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-ae)" />
+        <line x1="458" y1="123" x2="520" y2="123" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-ae)" />
+        <path d="M 458 158 L 494 158 L 494 202 L 520 202" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-ae)" />
+
+        <rect x="522" y="14" width="282" height="64" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="522" y="14" width="8" height="64" fill="#B82912" />
+        <text x="542" y="37" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600">AI Academic Mentor</text>
+        <text x="542" y="55" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">agy CLI / Gemini API / Ollama</text>
+        <text x="542" y="70" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="9.5">Socratic · Direct · Drill · Feynman</text>
+
+        <rect x="522" y="91" width="282" height="64" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="522" y="91" width="8" height="64" fill="#111111" />
+        <text x="542" y="114" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600">Python Math Sandbox</text>
+        <text x="542" y="132" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">SymPy · NumPy · SciPy · Matplotlib</text>
+        <text x="542" y="147" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="9.5">Verified symbolic &amp; plot outputs</text>
+
+        <rect x="522" y="168" width="282" height="64" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="522" y="168" width="8" height="64" fill="#111111" />
+        <text x="542" y="191" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600">SQLite WAL + FSRS Engine</text>
+        <text x="542" y="209" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">Flashcards · Formulas · UTS/UAS</text>
+        <text x="542" y="224" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="9.5">Local persistent course graph</text>
+      </svg>
+    )}
+
+    {id === 'ecosortvision' && (
+      <svg
+        viewBox="0 0 820 190"
+        class="w-full h-auto block"
+        role="img"
+        aria-label="EcoSortVision inference pipeline from image upload or camera capture through YOLO11 classification backbone to 10-class softmax predictions with 94.24% test accuracy and disposal guidance."
+      >
+        <defs>
+          <marker id="arr-es" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111" />
+          </marker>
+        </defs>
+
+        <rect x="14" y="34" width="166" height="120" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="14" y="34" width="166" height="22" fill="#111111" />
+        <text x="24" y="49" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">01 INPUT</text>
+        <text x="24" y="80" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Image / Camera</text>
+        <text x="24" y="102" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">Streamlit UI</text>
+        <text x="24" y="120" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">Pillow preprocess</text>
+        <text x="24" y="138" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">RGB tensor</text>
+
+        <line x1="180" y1="94" x2="218" y2="94" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-es)" />
+
+        <rect x="220" y="34" width="190" height="120" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="220" y="34" width="190" height="22" fill="#B82912" />
+        <text x="230" y="49" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">02 YOLO11-CLS</text>
+        <text x="230" y="80" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">PyTorch Backbone</text>
+        <text x="230" y="102" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">CUDA GPU accel</text>
+        <text x="230" y="120" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">Auto CPU fallback</text>
+        <text x="230" y="138" fill="#B82912" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">94.24% test acc</text>
+
+        <line x1="410" y1="94" x2="448" y2="94" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-es)" />
+
+        <rect x="450" y="34" width="168" height="120" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="450" y="34" width="168" height="22" fill="#111111" />
+        <text x="460" y="49" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">03 EVALUATION</text>
+        <text x="460" y="80" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">10-Class Softmax</text>
+        <text x="460" y="102" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">1,233 test images</text>
+        <text x="460" y="120" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">Top-3 confidence</text>
+        <text x="460" y="138" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">src/ repro scripts</text>
+
+        <line x1="618" y1="94" x2="656" y2="94" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-es)" />
+
+        <rect x="658" y="34" width="148" height="120" fill="#EAE8E1" stroke="#111111" stroke-width="1.5" />
+        <rect x="658" y="34" width="148" height="22" fill="#111111" />
+        <text x="668" y="49" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">04 OUTPUT</text>
+        <text x="668" y="80" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Disposal Guide</text>
+        <text x="668" y="102" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">battery · organic</text>
+        <text x="668" y="118" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">glass · metal · pet</text>
+        <text x="668" y="134" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">+5 more streams</text>
+      </svg>
+    )}
+
+    {id === 'chesspersona' && (
+      <svg
+        viewBox="0 0 820 190"
+        class="w-full h-auto block"
+        role="img"
+        aria-label="ChessPersona machine learning pipeline fetching public Chess.com games, analyzing behavior and Stockfish move quality, training a Direct Ranker ML model with a Statistical fallback gate, and launching a playable PySide6 persona bot."
+      >
+        <defs>
+          <marker id="arr-cp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111" />
+          </marker>
+        </defs>
+
+        <rect x="14" y="34" width="166" height="120" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="14" y="34" width="166" height="22" fill="#111111" />
+        <text x="24" y="49" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">01 INGEST</text>
+        <text x="24" y="80" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Chess.com API</text>
+        <text x="24" y="102" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">Rapid &amp; Blitz PGN</text>
+        <text x="24" y="120" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">100 / 300 / 500</text>
+        <text x="24" y="138" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">game presets</text>
+
+        <line x1="180" y1="94" x2="218" y2="94" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-cp)" />
+
+        <rect x="220" y="34" width="176" height="120" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="220" y="34" width="176" height="22" fill="#111111" />
+        <text x="230" y="49" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">02 PROFILE</text>
+        <text x="230" y="80" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Habit Analysis</text>
+        <text x="230" y="102" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">Stockfish evals</text>
+        <text x="230" y="120" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">Move quality stats</text>
+        <text x="230" y="138" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10.5">Persona compiler</text>
+
+        <line x1="396" y1="94" x2="434" y2="94" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-cp)" />
+
+        <rect x="436" y="20" width="184" height="82" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="436" y="20" width="184" height="22" fill="#B82912" />
+        <text x="446" y="35" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">03 RANKER ML</text>
+        <text x="446" y="64" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600">Direct Ranker Model</text>
+        <text x="446" y="84" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">Release-gate checked</text>
+
+        <rect x="436" y="114" width="184" height="54" fill="#EAE8E1" stroke="#111111" stroke-width="1.5" stroke-dasharray="4 3" />
+        <text x="446" y="136" fill="#111111" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">SAFE FALLBACK GATE</text>
+        <text x="446" y="153" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="9.5">Statistical selector</text>
+
+        <line x1="528" y1="102" x2="528" y2="114" stroke="#111111" stroke-width="1.2" stroke-dasharray="2 2" />
+
+        <line x1="620" y1="62" x2="658" y2="94" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-cp)" />
+        <line x1="620" y1="141" x2="658" y2="108" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-cp)" />
+
+        <rect x="660" y="34" width="146" height="120" fill="#F5F4F0" stroke="#111111" stroke-width="1.5" />
+        <rect x="660" y="34" width="146" height="22" fill="#111111" />
+        <text x="670" y="49" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">04 DESKTOP</text>
+        <text x="670" y="80" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">PySide6 GUI</text>
+        <text x="670" y="102" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">Eval bar · PGN</text>
+        <text x="670" y="120" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">Move rationale</text>
+        <text x="670" y="138" fill="#4A4944" font-family="IBM Plex Mono, monospace" font-size="10">pytest · GH CI</text>
+      </svg>
+    )}
+  </div>
+</div>

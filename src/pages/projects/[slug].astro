@@ -1,0 +1,222 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      prev: index > 0 ? projects[index - 1] : null,
+      next: index < projects.length - 1 ? projects[index + 1] : null,
+    },
+  }));
+}
+
+const { project, prev, next } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout
+  title={`${project.data.title} — Case Study ${project.data.number} | jundi.my.id`}
+  description={project.data.tagline}
+  canonicalPath={`/projects/${project.id}`}
+>
+  <article>
+    <!-- Dossier Header -->
+    <header class="border-b border-[#111111] bg-[#EAE8E1]">
+      <div class="swiss-container pt-8 pb-12 sm:pt-12 sm:pb-16">
+        <a
+          href="/#flagship"
+          class="inline-flex items-center min-h-[44px] font-mono text-xs font-semibold uppercase tracking-wider text-[#111111] hover:text-[#B82912] no-underline mb-6"
+        >
+          ← Back to Overview
+        </a>
+
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4 font-mono text-xs uppercase tracking-wider">
+          <span class="font-semibold text-[#B82912]">CASE {project.data.number}</span>
+          <span class="text-[#4A4944]">{project.data.category}</span>
+          <span class="text-[#6E6D67]">// {project.data.date}</span>
+          <span class="inline-flex items-center gap-1.5 border border-[#111111] bg-[#F5F4F0] px-2 py-0.5 text-[#111111]">
+            <span class="signal-dot" aria-hidden="true"></span>
+            {project.data.status}
+          </span>
+        </div>
+
+        <h1 class="display-hero text-[#111111] mb-5">{project.data.title}</h1>
+
+        <p class="max-w-3xl text-lg sm:text-xl text-[#4A4944] leading-relaxed mb-8">
+          {project.data.tagline}
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+          {project.data.liveUrl && (
+            <a
+              href={project.data.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-signal"
+            >
+              Launch Live App <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {project.data.repoUrl && (
+            <a
+              href={project.data.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={project.data.liveUrl ? 'btn-secondary' : 'btn-primary'}
+            >
+              GitHub Repository
+              {project.data.repoVisibility === 'private' ? ' (Private)' : ''}
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </header>
+
+    <!-- Metrics Band -->
+    <section class="border-b border-[#111111] bg-[#FFFFFF]">
+      <div class="swiss-container">
+        <div class="grid grid-cols-2 lg:grid-cols-4 border-x border-[#C7C4BA]">
+          {project.data.metrics.map((metric, idx) => (
+            <div class={`py-5 px-4 ${idx % 2 === 1 ? 'border-l border-[#C7C4BA]' : ''} ${idx >= 2 ? 'border-t border-[#C7C4BA] lg:border-t-0' : ''} ${idx === 2 ? 'lg:border-l lg:border-[#C7C4BA]' : ''}`}>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-[#6E6D67] mb-1">
+                METRIC 0{idx + 1}
+              </p>
+              <p class="font-mono text-xs sm:text-sm font-semibold text-[#111111]">{metric}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Evidence & Architecture Schematic -->
+    <section class="border-b border-[#111111] bg-[#F5F4F0]">
+      <div class="swiss-container py-10 sm:py-14 space-y-8">
+        {project.data.heroImage && project.data.secondaryImage ? (
+          <>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <figure class="border border-[#111111] bg-[#FFFFFF]">
+                <img
+                  src={project.data.heroImage}
+                  alt={project.data.heroAlt ?? project.data.title}
+                  class="w-full h-auto block"
+                />
+                {project.data.heroCaption && (
+                  <figcaption class="px-4 py-2.5 border-t border-[#111111] bg-[#EAE8E1] font-mono text-xs text-[#4A4944]">
+                    {project.data.heroCaption}
+                  </figcaption>
+                )}
+              </figure>
+
+              <figure class="border border-[#111111] bg-[#FFFFFF]">
+                <img
+                  src={project.data.secondaryImage}
+                  alt={project.data.secondaryAlt ?? project.data.title}
+                  class="w-full h-auto block"
+                />
+                {project.data.secondaryCaption && (
+                  <figcaption class="px-4 py-2.5 border-t border-[#111111] bg-[#EAE8E1] font-mono text-xs text-[#4A4944]">
+                    {project.data.secondaryCaption}
+                  </figcaption>
+                )}
+              </figure>
+            </div>
+            <ArchitectureDiagram id={project.data.diagramId} />
+          </>
+        ) : project.data.heroImage ? (
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <figure class="lg:col-span-5 border border-[#111111] bg-[#FFFFFF]">
+              <img
+                src={project.data.heroImage}
+                alt={project.data.heroAlt ?? project.data.title}
+                class="w-full h-auto block"
+              />
+              {project.data.heroCaption && (
+                <figcaption class="px-4 py-2.5 border-t border-[#111111] bg-[#EAE8E1] font-mono text-xs text-[#4A4944]">
+                  {project.data.heroCaption}
+                </figcaption>
+              )}
+            </figure>
+            <div class="lg:col-span-7 min-w-0">
+              <ArchitectureDiagram id={project.data.diagramId} compact />
+            </div>
+          </div>
+        ) : (
+          <ArchitectureDiagram id={project.data.diagramId} />
+        )}
+      </div>
+    </section>
+
+    <!-- Prose & Stack Sidebar -->
+    <section class="swiss-container py-12 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div class="lg:col-span-8 dossier-prose">
+          <Content />
+        </div>
+
+        <aside class="lg:col-span-4 border border-[#111111] bg-[#FFFFFF]">
+          <div class="px-4 py-2.5 bg-[#111111] text-white font-mono text-xs font-semibold uppercase tracking-wider">
+            TECH STACK SPECIFICATION
+          </div>
+          <div class="p-5 flex flex-wrap gap-2">
+            {project.data.stack.map((tech) => (
+              <span class="font-mono text-xs bg-[#F5F4F0] border border-[#111111] px-2.5 py-1 text-[#111111]">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Prev / Next Case Study Navigation -->
+    <nav aria-label="Case study pagination" class="swiss-container pb-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 border border-[#111111] bg-[#FFFFFF]">
+        {prev ? (
+          <a
+            href={`/projects/${prev.id}`}
+            class="p-6 hover:bg-[#EAE8E1] no-underline flex flex-col gap-1 border-b sm:border-b-0 sm:border-r border-[#111111]"
+          >
+            <span class="font-mono text-[11px] uppercase tracking-wider text-[#6E6D67]">← Previous Case</span>
+            <span class="font-display text-xl font-bold text-[#111111]">
+              {prev.data.number} · {prev.data.title}
+            </span>
+          </a>
+        ) : (
+          <a
+            href="/#flagship"
+            class="p-6 hover:bg-[#EAE8E1] no-underline flex flex-col gap-1 border-b sm:border-b-0 sm:border-r border-[#111111]"
+          >
+            <span class="font-mono text-[11px] uppercase tracking-wider text-[#6E6D67]">← Overview</span>
+            <span class="font-display text-xl font-bold text-[#111111]">All Flagship Projects</span>
+          </a>
+        )}
+
+        {next ? (
+          <a
+            href={`/projects/${next.id}`}
+            class="p-6 hover:bg-[#EAE8E1] no-underline flex flex-col gap-1 sm:items-end sm:text-right"
+          >
+            <span class="font-mono text-[11px] uppercase tracking-wider text-[#6E6D67]">Next Case →</span>
+            <span class="font-display text-xl font-bold text-[#111111]">
+              {next.data.number} · {next.data.title}
+            </span>
+          </a>
+        ) : (
+          <a
+            href="/#index"
+            class="p-6 hover:bg-[#EAE8E1] no-underline flex flex-col gap-1 sm:items-end sm:text-right"
+          >
+            <span class="font-mono text-[11px] uppercase tracking-wider text-[#6E6D67]">Continue →</span>
+            <span class="font-display text-xl font-bold text-[#111111]">Full Technical Index</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  </article>
+</BaseLayout>

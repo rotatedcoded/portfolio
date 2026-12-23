@@ -1,0 +1,247 @@
+@import "tailwindcss";
+@import "@fontsource/archivo/700.css";
+@import "@fontsource/archivo/800.css";
+@import "@fontsource/archivo/900.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+:root {
+  --paper: #f5f4f0;
+  --putty: #eae8e1;
+  --ink: #111111;
+  --ink-muted: #4a4944;
+  --ink-subtle: #6e6d67;
+  --rule: #c7c4ba;
+  --signal-text: #b82912;
+  --signal-mark: #d9381e;
+  --pure-white: #ffffff;
+
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    letter-spacing: -0.03em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  a, button {
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--signal-text);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    a, button {
+      transition: none;
+    }
+  }
+}
+
+.swiss-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+.display-hero {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 5.8vw, 5rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+
+.display-section {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: 2px;
+  background-color: var(--ink);
+  color: var(--pure-white);
+  border: 1px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--signal-text);
+  border-color: var(--signal-text);
+}
+
+.btn-signal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: 2px;
+  background-color: var(--signal-text);
+  color: var(--pure-white);
+  border: 1px solid var(--signal-text);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.btn-signal:hover {
+  background-color: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: 2px;
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  background-color: var(--putty);
+}
+
+.signal-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--signal-mark);
+  flex-shrink: 0;
+}
+
+/* Case Study Markdown Prose */
+.dossier-prose {
+  max-width: 68ch;
+  color: var(--ink);
+  font-size: 1.03125rem;
+  line-height: 1.68;
+}
+
+.dossier-prose h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.375rem, 2.5vw, 1.85rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ink);
+}
+
+.dossier-prose h2:first-child {
+  margin-top: 0;
+}
+
+.dossier-prose p {
+  color: var(--ink-muted);
+  margin-bottom: 1.15rem;
+}
+
+.dossier-prose ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0.75rem;
+  margin-bottom: 1.5rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.dossier-prose li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: var(--ink-muted);
+}
+
+.dossier-prose li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 2px;
+  background-color: var(--signal-mark);
+}
+
+.dossier-prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.dossier-prose code {
+  font-size: 0.875em;
+  background-color: var(--putty);
+  border: 1px solid var(--rule);
+  padding: 0.1em 0.35em;
+  color: var(--ink);
+}

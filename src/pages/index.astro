@@ -1,0 +1,497 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArchitectureDiagram from '../components/ArchitectureDiagram.astro';
+import { OWNER, STACK_MATRIX, SYSTEM_SPEC } from '../data/profile';
+import { ARCHIVE_PROJECTS, PILLAR_FILTERS } from '../data/archive';
+
+const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const chessStudio = allProjects.find((p) => p.id === 'chess-studio')!;
+const aetherStudy = allProjects.find((p) => p.id === 'aether-study')!;
+const secondaryFlagships = allProjects.filter((p) => p.id === 'ecosortvision' || p.id === 'chesspersona');
+---
+
+<BaseLayout>
+  <!-- HERO -->
+  <section class="border-b border-[#111111]">
+    <div class="swiss-container pt-12 pb-14 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6 sm:mb-8">
+        <span class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#111111]">
+          <span class="signal-dot" aria-hidden="true"></span>
+          <span>Live Portfolio</span>
+        </span>
+        <span class="font-mono text-xs uppercase tracking-wider text-[#4A4944]">
+          {OWNER.affiliation}
+        </span>
+        <span class="font-mono text-xs uppercase tracking-wider text-[#6E6D67]">
+          // Arch Linux · Hyprland
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+        <div class="lg:col-span-8">
+          <h1 class="display-hero text-[#111111]">
+            Muhammad Jundi<br />Abdillah
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg sm:text-xl text-[#4A4944] leading-relaxed font-normal">
+            {OWNER.intro}
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 lg:border-l lg:border-[#C7C4BA] lg:pl-8 flex flex-col gap-5">
+          <p class="font-mono text-xs uppercase tracking-wider text-[#4A4944] leading-relaxed">
+            {OWNER.headline}
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a
+              href="https://chess-studio.jundi.my.id"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-signal"
+            >
+              Launch Chess Studio <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#flagship" class="btn-secondary">
+              Case Studies <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 01: FEATURED ARCHITECTURE SPOTLIGHT (CHESS STUDIO) -->
+  <section id="spotlight" class="border-b border-[#111111] bg-[#EAE8E1]">
+    <div class="swiss-container py-12 sm:py-16 lg:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-4 border-b border-[#111111]">
+        <div>
+          <p class="meta-label text-[#B82912] mb-2">01 / Featured Architecture Spotlight</p>
+          <h2 class="display-section">{chessStudio.data.title}</h2>
+        </div>
+        <div class="flex items-center gap-3 font-mono text-xs">
+          <span class="inline-flex items-center gap-2 border border-[#111111] bg-[#F5F4F0] px-2.5 py-1 text-[#111111] font-medium uppercase tracking-wider">
+            <span class="signal-dot" aria-hidden="true"></span>
+            Live · chess-studio.jundi.my.id
+          </span>
+        </div>
+      </div>
+
+      <!-- Verified Metrics Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 border border-[#111111] bg-[#F5F4F0] mb-8">
+        {chessStudio.data.metrics.map((metric, idx) => (
+          <div
+            class={`p-4 ${idx % 2 === 1 ? 'border-l border-[#111111]' : ''} ${idx >= 2 ? 'border-t border-[#111111] lg:border-t-0' : ''} ${idx === 2 ? 'lg:border-l lg:border-[#111111]' : ''}`}
+          >
+            <p class="font-mono text-[11px] uppercase tracking-wider text-[#6E6D67] mb-1">
+              SPEC 0{idx + 1}
+            </p>
+            <p class="font-mono text-xs sm:text-sm font-semibold text-[#111111]">{metric}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <!-- Live Portal Capture -->
+        <figure class="xl:col-span-5 border border-[#111111] bg-[#FFFFFF]">
+          <div class="flex items-center justify-between px-3 py-1.5 bg-[#111111] text-white font-mono text-[11px] uppercase tracking-wider">
+            <span>LIVE PORTAL CAPTURE</span>
+            <span>HTTPS / CF TUNNEL</span>
+          </div>
+          <div class="aspect-[16/10] bg-[#101010] overflow-hidden">
+            <img
+              src={chessStudio.data.heroImage}
+              alt={chessStudio.data.heroAlt}
+              width="1440"
+              height="900"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+          <figcaption class="px-3 py-2.5 border-t border-[#111111] bg-[#F5F4F0] font-mono text-[11px] text-[#4A4944] leading-snug">
+            {chessStudio.data.heroCaption}
+          </figcaption>
+        </figure>
+
+        <!-- Architecture Diagram + Summary -->
+        <div class="xl:col-span-7 flex flex-col gap-6 min-w-0">
+          <ArchitectureDiagram id="chess-studio" compact />
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#111111] pt-5">
+            <p class="text-sm sm:text-base text-[#4A4944] max-w-xl leading-relaxed">
+              {chessStudio.data.tagline}
+            </p>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <a
+                href="/projects/chess-studio"
+                class="btn-primary"
+              >
+                Read Case Study <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="https://chess-studio.jundi.my.id"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+              >
+                Open Live <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02: FLAGSHIP CASE STUDIES (01-04) -->
+  <section id="flagship" class="border-b border-[#111111]">
+    <div class="swiss-container py-14 sm:py-20 lg:py-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-4 border-b border-[#111111]">
+        <div>
+          <p class="meta-label text-[#B82912] mb-2">02 / Selected Engineering Dossiers</p>
+          <h2 class="display-section">Flagship Case Studies</h2>
+        </div>
+        <p class="font-mono text-xs text-[#4A4944] max-w-sm">
+          Four documented systems spanning real-time web chess, local-first AI desktop tools, computer vision, and ML persona modeling.
+        </p>
+      </div>
+
+      <!-- Wide Feature Row: 02 Aether Study -->
+      <article class="border border-[#111111] bg-[#FFFFFF] mb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-[#111111]">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-4">
+                <span class="font-mono text-xs font-semibold text-[#B82912]">CASE {aetherStudy.data.number}</span>
+                <span class="font-mono text-xs text-[#4A4944] uppercase">{aetherStudy.data.date}</span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">
+                {aetherStudy.data.title}
+              </h3>
+              <p class="text-sm sm:text-base text-[#4A4944] leading-relaxed mb-5">
+                {aetherStudy.data.tagline}
+              </p>
+              <div class="grid grid-cols-2 gap-2 border-t border-[#C7C4BA] pt-4 mb-5">
+                {aetherStudy.data.metrics.map((m) => (
+                  <p class="font-mono text-xs text-[#111111] font-medium">· {m}</p>
+                ))}
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                {aetherStudy.data.stack.slice(0, 7).map((tech) => (
+                  <span class="font-mono text-[11px] bg-[#EAE8E1] border border-[#C7C4BA] px-2 py-0.5 text-[#111111]">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="/projects/aether-study" class="btn-primary">
+                Open Dossier <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-[#EAE8E1] p-3 sm:p-5 flex flex-col justify-center">
+            <div class="border border-[#111111] bg-[#FFFFFF] overflow-hidden">
+              <img
+                src={aetherStudy.data.heroImage}
+                alt={aetherStudy.data.heroAlt}
+                width="2880"
+                height="1800"
+                loading="lazy"
+                class="w-full h-auto block"
+              />
+            </div>
+            <p class="font-mono text-[11px] text-[#4A4944] mt-2">
+              {aetherStudy.data.heroCaption}
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Dual Schematic Row: 03 EcoSortVision & 04 ChessPersona -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {secondaryFlagships.map((proj) => (
+          <article class="border border-[#111111] bg-[#FFFFFF] flex flex-col min-w-0">
+            <div class="p-6 sm:p-7 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-4 mb-4">
+                <span class="font-mono text-xs font-semibold text-[#B82912]">CASE {proj.data.number}</span>
+                <span class="font-mono text-xs text-[#4A4944] uppercase">{proj.data.date}</span>
+              </div>
+
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">
+                {proj.data.title}
+              </h3>
+
+              <p class="text-sm sm:text-base text-[#4A4944] leading-relaxed mb-5">
+                {proj.data.tagline}
+              </p>
+
+              <div class="mb-5">
+                <ArchitectureDiagram id={proj.data.diagramId} compact />
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                {proj.data.stack.map((tech) => (
+                  <span class="font-mono text-[11px] bg-[#EAE8E1] border border-[#C7C4BA] px-2 py-0.5 text-[#111111]">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <div class="mt-auto pt-4 border-t border-[#C7C4BA] flex flex-wrap items-center justify-between gap-3">
+                <a href={`/projects/${proj.id}`} class="btn-primary">
+                  Open Dossier <span aria-hidden="true">→</span>
+                </a>
+                {proj.data.repoUrl && (
+                  <a
+                    href={proj.data.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center min-h-[44px] font-mono text-xs font-semibold text-[#111111] hover:text-[#B82912] underline underline-offset-4"
+                  >
+                    Source Repo ↗
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Compact Cross-link back to Case 01 -->
+      <div class="mt-8 border border-[#111111] bg-[#EAE8E1] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="font-mono text-xs text-[#111111]">
+          <span class="font-semibold text-[#B82912] mr-3">CASE 01</span>
+          <span class="font-semibold">Chess Studio</span>
+          <span class="text-[#4A4944] hidden sm:inline"> — Full hardening, Stockfish 19 MultiPV &amp; ONNX OCR write-up</span>
+        </div>
+        <a
+          href="/projects/chess-studio"
+          class="inline-flex items-center min-h-[44px] font-mono text-xs font-semibold text-[#111111] hover:text-[#B82912] underline underline-offset-4 shrink-0"
+        >
+          Read Case 01 Dossier →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: FILTERABLE TECHNICAL PROJECT INDEX -->
+  <section id="index" class="border-b border-[#111111]">
+    <div class="swiss-container py-14 sm:py-20 lg:py-24">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 pb-4 border-b border-[#111111]">
+        <div>
+          <p class="meta-label text-[#B82912] mb-2">03 / Technical Catalog</p>
+          <h2 class="display-section">Additional Builds &amp; Experiments</h2>
+        </div>
+        <p class="font-mono text-xs text-[#4A4944]" id="index-count" aria-live="polite">
+          Showing {ARCHIVE_PROJECTS.length} of {ARCHIVE_PROJECTS.length} entries
+        </p>
+      </div>
+
+      <!-- Filter Bar -->
+      <div
+        role="group"
+        aria-label="Filter projects by category"
+        class="flex flex-wrap gap-2 mb-8"
+      >
+        {PILLAR_FILTERS.map((category, idx) => (
+          <button
+            type="button"
+            data-filter={category}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class={`filter-btn min-h-[44px] px-3.5 py-2 border font-mono text-xs font-semibold uppercase tracking-wider rounded-[2px] cursor-pointer ${
+              idx === 0
+                ? 'bg-[#111111] text-white border-[#111111]'
+                : 'bg-[#F5F4F0] text-[#111111] border-[#111111] hover:bg-[#EAE8E1]'
+            }`}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+
+      <!-- Desktop Header Row -->
+      <div class="hidden md:grid md:grid-cols-12 gap-4 px-4 py-2.5 bg-[#EAE8E1] border border-[#111111] border-b-0 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#111111]">
+        <div class="col-span-1">NO.</div>
+        <div class="col-span-3">PROJECT</div>
+        <div class="col-span-2">DOMAIN</div>
+        <div class="col-span-4">ENGINEERING SUMMARY &amp; STACK</div>
+        <div class="col-span-2 text-right">DATE / STATUS</div>
+      </div>
+
+      <!-- Responsive Catalog Rows -->
+      <ul id="archive-list" class="border border-[#111111] divide-y divide-[#111111] bg-[#FFFFFF]">
+        {ARCHIVE_PROJECTS.map((item) => (
+          <li
+            data-category={item.category}
+            class="archive-row p-4 sm:px-4 sm:py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-start hover:bg-[#F5F4F0]"
+          >
+            <div class="md:col-span-1 font-mono text-xs font-semibold text-[#B82912]">
+              {item.id}
+            </div>
+
+            <div class="md:col-span-3 min-w-0">
+              <h3 class="font-display text-lg md:text-base font-bold leading-snug text-[#111111]">
+                {item.title}
+              </h3>
+              {item.repoUrl && (
+                <a
+                  href={item.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center mt-1 min-h-[36px] md:min-h-0 font-mono text-xs text-[#B82912] hover:underline underline-offset-4"
+                >
+                  GitHub Repo ↗
+                </a>
+              )}
+            </div>
+
+            <div class="md:col-span-2">
+              <span class="inline-block font-mono text-[11px] uppercase tracking-wider bg-[#EAE8E1] border border-[#C7C4BA] px-2 py-0.5 text-[#111111]">
+                {item.category}
+              </span>
+            </div>
+
+            <div class="md:col-span-4 min-w-0">
+              <p class="text-sm text-[#4A4944] leading-relaxed mb-2.5">{item.summary}</p>
+              <div class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-[#6E6D67]">
+                {item.stack.map((tech) => (
+                  <span>{tech}</span>
+                ))}
+              </div>
+            </div>
+
+            <div class="md:col-span-2 md:text-right font-mono text-xs">
+              <p class="text-[#111111] font-medium">{item.date}</p>
+              <p class="text-[#6E6D67] text-[11px] uppercase mt-0.5">{item.status}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <p
+        id="archive-empty"
+        class="hidden border border-t-0 border-[#111111] bg-[#EAE8E1] p-6 font-mono text-sm text-[#111111]"
+      >
+        No projects match the selected category.
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 04: ABOUT, STACK & SYSTEM ENVIRONMENT -->
+  <section id="about" class="border-b border-[#111111] bg-[#F5F4F0]">
+    <div class="swiss-container py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+        <div class="lg:col-span-5">
+          <p class="meta-label text-[#B82912] mb-2">04 / Background &amp; Environment</p>
+          <h2 class="display-section mb-6">Industrial mindset,<br />software execution.</h2>
+
+          <p class="text-base text-[#4A4944] leading-relaxed mb-4">
+            Studying Industrial Engineering at Institut Teknologi Sepuluh Nopember (ITS) shapes how I build software: treat every workflow as a system, measure bottlenecks honestly, automate repetitive friction, and verify outputs with real tests.
+          </p>
+          <p class="text-base text-[#4A4944] leading-relaxed mb-8">
+            My projects span chess engines and analysis platforms, local-first academic AI workspaces, computer vision pipelines, and custom Hyprland / Quickshell desktop tooling running on Arch Linux.
+          </p>
+
+          <!-- Workstation Spec Table -->
+          <div class="border border-[#111111] bg-[#FFFFFF]">
+            <div class="px-3.5 py-2 bg-[#111111] text-white font-mono text-[11px] font-semibold uppercase tracking-wider">
+              WORKSTATION &amp; HOSTING SPEC
+            </div>
+            <dl class="divide-y divide-[#C7C4BA]">
+              {SYSTEM_SPEC.map((row) => (
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-3 px-3.5 py-2.5 font-mono text-xs">
+                  <dt class="text-[#6E6D67] font-medium">{row.key}</dt>
+                  <dd class="sm:col-span-2 text-[#111111] font-medium">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <p class="meta-label mb-4">Factual Stack Matrix</p>
+          <div class="border border-[#111111] divide-y divide-[#111111] bg-[#FFFFFF]">
+            {STACK_MATRIX.map((group, idx) => (
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="font-mono text-xs font-semibold text-[#B82912]">0{idx + 1}</span>
+                  <h3 class="font-display text-lg font-bold text-[#111111]">{group.label}</h3>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <span class="font-mono text-xs bg-[#F5F4F0] border border-[#111111] px-2.5 py-1 text-[#111111]">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: CONTACT STRIP (GITHUB ONLY) -->
+  <section aria-labelledby="contact-heading" class="bg-[#F5F4F0]">
+    <div class="swiss-container pt-14 sm:pt-20 pb-4">
+      <div class="border-2 border-[#111111] bg-[#111111] text-white p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-[#D7D4CB] mb-3">
+            05 / Code &amp; Collaboration
+          </p>
+          <h2 id="contact-heading" class="font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
+            Explore the source<br class="hidden sm:block" /> on GitHub.
+          </h2>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a
+            href={OWNER.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-[2px] bg-[#B82912] text-white border border-[#B82912] hover:bg-[#FFFFFF] hover:text-[#111111] hover:border-[#FFFFFF] font-mono text-sm font-semibold tracking-wide no-underline"
+          >
+            github.com/{OWNER.handle} <span aria-hidden="true" class="ml-2">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const rows = document.querySelectorAll<HTMLLIElement>('.archive-row');
+    const countEl = document.getElementById('index-count');
+    const emptyEl = document.getElementById('archive-empty');
+    const total = rows.length;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All';
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-[#111111]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('bg-[#F5F4F0]', !active);
+          b.classList.toggle('text-[#111111]', !active);
+        });
+
+        let visible = 0;
+        rows.forEach((row) => {
+          const show = filter === 'All' || row.dataset.category === filter;
+          row.classList.toggle('hidden', !show);
+          if (show) visible += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = `Showing ${visible} of ${total} entries`;
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('hidden', visible > 0);
+        }
+      });
+    });
+  </script>
+</BaseLayout>
