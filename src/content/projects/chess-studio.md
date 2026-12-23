@@ -27,7 +27,7 @@ stack:
   - "Vite"
   - "Tailwind CSS"
   - "chess.js"
-heroImage: "/images/chess-studio-live.png"
+heroImage: "/images/chess-studio-live.webp"
 heroAlt: "Live Chess Studio authentication portal served at chess-studio.jundi.my.id"
 heroCaption: "FIG 01 — Live authenticated entry portal deployed at chess-studio.jundi.my.id behind Cloudflare Named Tunnel."
 diagramId: "chess-studio"
